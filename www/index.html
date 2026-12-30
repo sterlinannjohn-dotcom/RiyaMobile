@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riya Mobiles — Live Stock &amp; Store App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <meta name="google-site-verification" content="QcK7iO3zKVv1pirW1Gxp18ZRhZoV6_rGiI1_8SyRaQA" />
+  <style>
+    :root {
+      --riya-red: #E31E24;
+      --riya-red-dark: #B91C1C;
+      --riya-red-soft: #FEE2E2;
+      --riya-bg: #FFF7F7;
+      --riya-card: #FFFFFF;
+      --header-offset: 64px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #FFF5F5 0%, #F9FAFB 100%);
+      color: #111827;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+      background: #FFFFFF;
+      box-shadow: 0 0 40px rgba(17, 24, 39, 0.08);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .clean-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid #F3F4F6;
+      box-shadow: 0 4px 16px rgba(17, 24, 39, 0.05);
+    }
+
+    .day-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: #FEF2F2;
+    }
+
+    .sold-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      border: 1px solid #FCA5A5;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: #DC2626;
+    }
+
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: radial-gradient(circle at center, #FFF1F2 0%, #FFFFFF 70%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .splash-screen.fade-out { opacity: 0; visibility: hidden; }
+
+    .nav-tab { color: #9CA3AF; background: transparent; transition: all 0.2s ease; }
+    .nav-tab.is-active { color: #111827; font-weight: 800; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-anim { animation: fadeIn 0.2s ease-out; }
+    #nl-card, .nl-badge, .netlify-badge { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash-screen" class="splash-screen" aria-hidden="true">
+    <div class="w-24 h-24 rounded-full border-4 border-[#E31E24] bg-white shadow-xl flex items-center justify-center p-3 overflow-hidden">
+      <svg viewBox="0 0 100 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="rmSplashGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FF3B30"/>
+            <stop offset="100%" stop-color="#C61111"/>
+          </linearGradient>
+        </defs>
+        <path d="M24 8 H76 A14 14 0 0 1 90 22 V42 L78 52 V24 A6 6 0 0 0 72 18 H28 A6 6 0 0 0 22 24 V82 L10 92 V22 A14 14 0 0 1 24 8 Z" fill="url(#rmSplashGrad)"/>
+        <path d="M10 98 L22 88 V96 A6 6 0 0 0 28 102 H72 A6 6 0 0 0 78 96 V76 L90 66 V98 A14 14 0 0 1 76 112 H24 A14 14 0 0 1 10 98 Z" fill="url(#rmSplashGrad)"/>
+        <rect x="38" y="12" width="24" height="3.5" rx="1.75" fill="#FFFFFF"/>
+        <circle cx="50" cy="106" r="5" fill="#FFFFFF"/>
+        <path d="M25 32 H54 C69 32 76 41 76 52 C76 62 69 69 57 70 L72 90 H56 L42 69 H33 L49 60 C56 60 61 57 61 52 C61 47 56 44 49 44 H35 L25 32 Z" fill="url(#rmSplashGrad)"/>
+        <path d="M10 94 L40 69 L51 83 L20 110 Z" fill="#B91C1C"/>
+      </svg>
+    </div>
+    <p class="mt-4 text-base font-black tracking-wider text-[#B91C1C]">RIYA MOBILES</p>
+    <p class="text-[11px] font-semibold text-gray-400 mt-0.5">Live Stock &amp; Deals</p>
+  </div>
+
+  <!-- Legal & Data Deletion Modals -->
+  <div id="privacy-modal" class="hidden fixed inset-0 z-[85] bg-black/55 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="w-full max-w-[440px] clean-card p-5 space-y-3 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
+        <h3 id="privacy-title" class="text-sm font-black text-gray-900">Privacy Policy — Riya Mobiles</h3>
+        <button type="button" onclick="closeLegalModal('privacy-modal')" class="w-8 h-8 rounded-full hover:bg-gray-100 text-gray-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="text-xs text-gray-600 space-y-2.5 leading-relaxed">
+        <p><strong>Effective Date:</strong> December 28, 2026</p>
+        <p><strong>Riya Mobiles</strong> respects your privacy. This app displays live mobile, laptop, and accessory stock in Nagercoil, Kanniyakumari, Tamil Nadu.</p>
+        <p><strong>Data We Collect &amp; Store:</strong></p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Firebase Authentication:</strong> Used for authorized account/owner sign-in sessions.</li>
+          <li><strong>Cloud Firestore:</strong> Stores public product catalog entries, pricing, availability, and stock images.</li>
+          <li><strong>Firebase Analytics:</strong> Collects aggregated app usage and performance diagnostics.</li>
+          <li><strong>Enquiries:</strong> If you tap Call or WhatsApp, your message is handled directly via your phone/WhatsApp app.</li>
+        </ul>
+        <p><strong>Data Sharing:</strong> We do not sell personal data to third-party data brokers.</p>
+        <p><strong>Contact:</strong> +91 8870635578 (Riya Mobiles, Nagercoil).</p>
+      </div>
+      <button type="button" onclick="closeLegalModal('privacy-modal')" class="w-full py-2.5 rounded-xl bg-[#E31E24] text-white text-xs font-black">Close</button>
+    </div>
+  </div>
+
+  <div id="terms-modal" class="hidden fixed inset-0 z-[85] bg-black/55 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+    <div class="w-full max-w-[440px] clean-card p-5 space-y-3 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
+        <h3 id="terms-title" class="text-sm font-black text-gray-900">Terms &amp; Conditions</h3>
+        <button type="button" onclick="closeLegalModal('terms-modal')" class="w-8 h-8 rounded-full hover:bg-gray-100 text-gray-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="text-xs text-gray-600 space-y-2.5 leading-relaxed">
+        <p>All listings shown in <strong>Riya Mobiles</strong> are subject to real-time store availability and physical inspection at our Nagercoil branch.</p>
+        <p>Prices, exchange values, EMI eligibility, and warranty/box conditions are confirmed at billing. Items marked <strong>SOLD OUT</strong> are no longer available.</p>
+        <p>Unauthorized scraping, automated queries, or unauthorized access to the Owner Portal is prohibited.</p>
+        <p><strong>Support:</strong> +91 8870635578.</p>
+      </div>
+      <button type="button" onclick="closeLegalModal('terms-modal')" class="w-full py-2.5 rounded-xl bg-gray-900 text-white text-xs font-black">Close</button>
+    </div>
+  </div>
+
+  <div id="deletion-modal" class="hidden fixed inset-0 z-[85] bg-black/55 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="deletion-title">
+    <div class="w-full max-w-[440px] clean-card p-5 space-y-3 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
+        <h3 id="deletion-title" class="text-sm font-black text-gray-900">Account &amp; Data Deletion</h3>
+        <button type="button" onclick="closeLegalModal('deletion-modal')" class="w-8 h-8 rounded-full hover:bg-gray-100 text-gray-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="text-xs text-gray-600 space-y-2.5 leading-relaxed">
+        <p>You can request deletion of your account credentials or associated enquiry records at any time.</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Send a deletion request via WhatsApp or phone call to <strong>+91 8870635578</strong> with your registered email or phone number.</li>
+          <li>Authorized Firebase Auth users can also sign out and request permanent account removal from store support.</li>
+          <li>Verified deletion requests are processed within 7 business days unless retention is required by law.</li>
+        </ol>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="requestDataDeletionWhatsApp()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black">Request via WhatsApp</button>
+          <a href="tel:+918870635578" class="flex-1 py-2.5 rounded-xl bg-[#E31E24] text-white text-xs font-black text-center">Call Support</a>
+        </div>
+      </div>
+      <button type="button" onclick="closeLegalModal('deletion-modal')" class="w-full py-2 rounded-xl border border-gray-200 text-xs font-bold text-gray-700">Close</button>
+    </div>
+  </div>
+
+  <!-- Edit Stock Modal -->
+  <div
+    id="edit-stock-modal"
+    class="hidden fixed inset-0 z-[75] bg-black/55 backdrop-blur-xs flex items-center justify-center p-3.5 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="edit-stock-title"
+  >
+    <div class="w-full max-w-[440px] clean-card p-4 space-y-3 my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
+        <div>
+          <h3 id="edit-stock-title" class="text-sm font-black text-gray-900">Edit Stock Item</h3>
+          <p class="text-[11px] text-gray-500">Update details &amp; save to Firestore</p>
+        </div>
+        <button type="button" onclick="closeEditStockModal()" aria-label="Close edit modal" class="w-8 h-8 rounded-full hover:bg-gray-100 text-gray-500 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="edit-stock-form" onsubmit="handleEditStockSubmit(event)" class="space-y-2.5">
+        <input type="hidden" id="edit-item-id" />
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Category</label>
+            <select id="edit-category" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold">
+              <option value="New Mobiles">New Mobiles</option>
+              <option value="Old Mobiles">Old Mobiles</option>
+              <option value="Laptops">Laptops</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Tablet">Tablet</option>
+              <option value="Smart watches">Smart watches</option>
+              <option value="Headphones">Headphones</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Brand *</label>
+            <input type="text" id="edit-brand" required class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold uppercase" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-gray-700 mb-1">Model Title *</label>
+          <input type="text" id="edit-title" required class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-semibold" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Variant</label>
+            <input type="text" id="edit-variant" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Price (₹)</label>
+            <input type="text" id="edit-price-label" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold text-[#B91C1C]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Units</label>
+            <input type="number" id="edit-qty" min="0" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Day Tag</label>
+            <select id="edit-posted-tag" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold">
+              <option value="TODAY">TODAY</option>
+              <option value="MONDAY">MONDAY</option>
+              <option value="TUESDAY">TUESDAY</option>
+              <option value="WEDNESDAY">WEDNESDAY</option>
+              <option value="THURSDAY">THURSDAY</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-gray-700 mb-1">Box / Condition Highlights</label>
+          <textarea id="edit-highlights" rows="2" placeholder="SEALED BOX&#10;EMI AVAILABLE" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs uppercase"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-gray-700 mb-1">Image URL (optional)</label>
+          <input type="url" id="edit-photo-url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs" />
+        </div>
+
+        <label class="flex items-center justify-between bg-red-50/70 p-2.5 rounded-xl border border-red-100 text-xs font-bold text-[#B91C1C]">
+          <span>Mark as Sold Out (Home &amp; Store)</span>
+          <input type="checkbox" id="edit-sold-out" class="w-4 h-4 accent-[#DC2626]" />
+        </label>
+
+        <label class="flex items-center justify-between bg-gray-50 p-2.5 rounded-xl border border-gray-100 text-xs font-bold">
+          <span>Show in Special Offers Slider</span>
+          <input type="checkbox" id="edit-is-offer" class="w-4 h-4 accent-[#E31E24]" />
+        </label>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeEditStockModal()" class="flex-1 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-700 hover:bg-gray-50">Cancel</button>
+          <button type="submit" id="save-edit-stock-btn" class="flex-1 py-2.5 rounded-xl bg-[#E31E24] hover:bg-[#B91C1C] text-white text-xs font-black transition">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Box -->
+  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-[80] flex flex-col gap-2 w-[90%] max-w-[420px] pointer-events-none"></div>
+
+  <!-- Owner Password Modal -->
+  <div id="owner-auth-modal" class="hidden fixed inset-0 z-[70] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="owner-auth-title">
+    <div class="w-full max-w-[360px] clean-card p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-red-50 text-[#E31E24] flex items-center justify-center border border-red-100"><i class="fa-solid fa-lock"></i></span>
+          <div>
+            <h3 id="owner-auth-title" class="text-sm font-black text-gray-900">Owner Access</h3>
+            <p class="text-[11px] text-gray-500">Enter password to open upload screen</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeOwnerPasswordModal()" aria-label="Close" class="w-8 h-8 rounded-full hover:bg-gray-100 text-gray-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="submitOwnerPassword(event)" class="space-y-3">
+        <input type="password" id="owner-passcode-input" required autocomplete="current-password" placeholder="Owner password" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#E31E24] focus:bg-white" />
+        <p id="owner-passcode-error" class="hidden text-xs font-bold text-[#B91C1C]">Incorrect password. Please try again.</p>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeOwnerPasswordModal()" class="flex-1 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-700 hover:bg-gray-50">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#E31E24] hover:bg-[#B91C1C] text-white text-xs font-black transition">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header id="app-header" class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-100 px-3.5 py-2.5">
+      <div class="flex items-center justify-between gap-2.5">
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left shrink-0 active:scale-95 transition">
+          <span class="w-10 h-10 rounded-full bg-white border border-red-100 flex items-center justify-center p-1 overflow-hidden shadow-xs">
+            <svg viewBox="0 0 100 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="rmHeaderGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF3B30"/><stop offset="100%" stop-color="#C61111"/></linearGradient></defs>
+              <path d="M24 8 H76 A14 14 0 0 1 90 22 V42 L78 52 V24 A6 6 0 0 0 72 18 H28 A6 6 0 0 0 22 24 V82 L10 92 V22 A14 14 0 0 1 24 8 Z" fill="url(#rmHeaderGrad)"/>
+              <path d="M10 98 L22 88 V96 A6 6 0 0 0 28 102 H72 A6 6 0 0 0 78 96 V76 L90 66 V98 A14 14 0 0 1 76 112 H24 A14 14 0 0 1 10 98 Z" fill="url(#rmHeaderGrad)"/>
+              <rect x="38" y="12" width="24" height="3.5" rx="1.75" fill="#FFFFFF"/>
+              <circle cx="50" cy="106" r="5" fill="#FFFFFF"/>
+              <path d="M25 32 H54 C69 32 76 41 76 52 C76 62 69 69 57 70 L72 90 H56 L42 69 H33 L49 60 C56 60 61 57 61 52 C61 47 56 44 49 44 H35 L25 32 Z" fill="url(#rmHeaderGrad)"/>
+              <path d="M10 94 L40 69 L51 83 L20 110 Z" fill="#B91C1C"/>
+            </svg>
+          </span>
+          <span class="text-sm font-black tracking-tight text-gray-900 uppercase">RIYA MOBILES</span>
+        </button>
+
+        <button type="button" onclick="toggleSearchBar()" aria-label="Search products" class="w-10 h-10 rounded-full bg-red-50 hover:bg-red-100 text-[#E31E24] flex items-center justify-center shrink-0 active:scale-95 transition">
+          <i class="fa-solid fa-magnifying-glass text-sm"></i>
+        </button>
+      </div>
+
+      <div id="search-drawer" class="hidden mt-2.5 pt-2 border-t border-gray-100">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+          <input type="text" id="global-search-input" oninput="handleSearchInput(this.value)" placeholder="Search iPhone, Samsung, OnePlus, Laptop, price..." class="w-full pl-9 pr-16 py-2 rounded-full bg-gray-100 text-xs font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#E31E24] focus:bg-white" />
+          <button type="button" onclick="clearSearchInput()" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-[#E31E24]">Clear</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOME -->
+    <main id="view-home" class="px-3.5 pt-3.5 space-y-5 view-anim">
+      <div id="home-category-strip" class="flex items-start gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-bag-shopping text-[#E31E24] text-sm"></i>
+            <h2 class="text-sm font-black text-gray-900">Products</h2>
+          </div>
+        </div>
+        <div id="home-products-grid" class="grid grid-cols-2 gap-3"></div>
+        <div id="home-empty-box" class="hidden py-10 text-center clean-card p-6 space-y-2">
+          <i class="fa-solid fa-box-open text-2xl text-[#E31E24]"></i>
+          <p class="text-sm font-bold text-gray-900">No stock added yet</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: CATEGORY -->
+    <section id="view-category" class="hidden px-3.5 pt-3.5 space-y-4 view-anim">
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="navigateTo('home')" class="w-9 h-9 rounded-full bg-gray-100 text-gray-800 flex items-center justify-center"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+        <h2 id="category-view-title" class="text-sm font-black text-gray-900">Old Mobiles</h2>
+        <button type="button" onclick="toggleSearchBar()" class="w-9 h-9 rounded-full bg-red-50 text-[#E31E24] flex items-center justify-center"><i class="fa-solid fa-magnifying-glass text-xs"></i></button>
+      </div>
+      <div id="category-brand-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="category-products-grid" class="grid grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- VIEW 3: DETAIL -->
+    <section id="view-detail" class="hidden pb-36 view-anim">
+      <div style="top: var(--header-offset);" class="sticky z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 border-b border-gray-100 flex items-center justify-between">
+        <button type="button" onclick="goBackFromDetail()" class="w-9 h-9 rounded-full bg-gray-100 text-gray-800 flex items-center justify-center"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+        <span class="text-sm font-extrabold text-gray-900">Product Details</span>
+        <button type="button" onclick="shareCurrentProduct()" class="w-9 h-9 rounded-full bg-red-50 text-[#E31E24] flex items-center justify-center"><i class="fa-solid fa-share-nodes text-sm"></i></button>
+      </div>
+      <div id="detail-body" class="space-y-4"></div>
+      <div class="fixed bottom-[64px] left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-gray-100 px-3.5 py-2.5 z-30 flex items-center gap-2.5 shadow-lg">
+        <button type="button" id="detail-whatsapp-btn" class="flex-1 py-2.5 px-4 rounded-xl border border-emerald-500 text-emerald-600 font-extrabold text-xs flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-base"></i><span>Chat</span>
+        </button>
+        <a id="detail-call-btn" href="tel:+918870635578" class="flex-1 py-2.5 px-4 rounded-xl bg-[#E31E24] text-white font-black text-xs flex items-center justify-center gap-2">
+          <i class="fa-solid fa-phone text-xs"></i><span>Call Now</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- VIEW 4: OWNER UPLOAD -->
+    <section id="view-upload" class="hidden px-3.5 pt-4 space-y-4 view-anim">
+      <div class="clean-card p-4 bg-gradient-to-r from-[#E31E24] to-[#991B1B] text-white flex items-center justify-between border-none gap-2">
+        <div>
+          <span class="text-[10px] font-black uppercase bg-white/20 px-2.5 py-0.5 rounded-full">Owner Portal</span>
+          <h2 class="text-base font-black mt-1">Upload Daily Stock</h2>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="lockOwnerPortal()" class="px-2.5 py-1.5 rounded-lg bg-white/15 text-white text-[11px] font-black border border-white/30">
+            <i class="fa-solid fa-lock mr-1"></i>Lock
+          </button>
+          <div class="text-right">
+            <span id="owner-total-count" class="text-xl font-black block leading-none">0</span>
+            <span class="text-[10px] text-red-100 font-bold">Live</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="stock-form" class="clean-card p-4 space-y-3">
+        <div class="text-xs font-black text-gray-900">Quick Add Stock (Firestore)</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="text" id="product-name" placeholder="Product Name" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-semibold" />
+          <input type="number" id="product-price" placeholder="Price (₹)" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold text-[#B91C1C]" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gray-900 hover:bg-gray-800 text-white font-black text-xs transition">Quick Save to Firestore</button>
+      </form>
+
+      <form id="owner-stock-form" onsubmit="handleOwnerStockSubmit(event)" class="clean-card p-4 space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Category</label>
+            <select id="form-category" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold">
+              <option value="New Mobiles">New Mobiles</option>
+              <option value="Old Mobiles">Old Mobiles</option>
+              <option value="Laptops">Laptops</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Tablet">Tablet</option>
+              <option value="Smart watches">Smart watches</option>
+              <option value="Headphones">Headphones</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Brand *</label>
+            <input type="text" id="form-brand" required placeholder="APPLE, VIVO" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold uppercase" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-gray-700 mb-1">Model Title *</label>
+          <input type="text" id="form-title" required placeholder="iPhone 16 Pro 256GB" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-semibold" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Variant</label>
+            <input type="text" id="form-variant" placeholder="8/256 GB" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Price (₹)</label>
+            <input type="text" id="form-price-label" placeholder="₹37999" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold text-[#B91C1C]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Units</label>
+            <input type="number" id="form-qty" min="0" value="5" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Day Tag</label>
+            <select id="form-posted-tag" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs font-bold">
+              <option value="TODAY">TODAY</option>
+              <option value="MONDAY">MONDAY</option>
+              <option value="TUESDAY">TUESDAY</option>
+              <option value="WEDNESDAY">WEDNESDAY</option>
+              <option value="THURSDAY">THURSDAY</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-gray-700 mb-1">Box / Condition Highlights</label>
+          <textarea id="form-highlights" rows="2" placeholder="SEALED BOX&#10;EMI AVAILABLE" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs uppercase"></textarea>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-bold text-gray-700">Photos</label>
+            <button type="button" onclick="clearOwnerPhotos()" class="text-[11px] font-bold text-[#E31E24]">Clear</button>
+          </div>
+          <input type="file" id="form-photo-files" accept="image/*" multiple onchange="handleOwnerPhotosSelected(event)" class="block w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#E31E24] file:text-white file:font-bold" />
+          <input type="url" id="form-photo-url" placeholder="Or paste image URL (https://...)" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-xs" />
+          <div id="form-photo-thumbs" class="flex gap-2 flex-wrap"></div>
+        </div>
+
+        <label class="flex items-center justify-between bg-gray-50 p-2.5 rounded-xl border border-gray-100 text-xs font-bold">
+          <span>Show in Special Offers Slider</span>
+          <input type="checkbox" id="form-is-offer" checked class="w-4 h-4 accent-[#E31E24]" />
+        </label>
+
+        <button type="submit" id="submit-stock-btn" class="w-full py-3 rounded-xl bg-[#E31E24] hover:bg-[#B91C1C] text-white font-black text-xs transition">Publish Stock</button>
+      </form>
+
+      <div class="clean-card p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-black text-gray-900">Inventory</h3>
+        </div>
+        <div id="owner-inventory-list" class="divide-y divide-gray-100"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: PROFILE -->
+    <section id="view-profile" class="hidden px-3.5 pt-6 space-y-5 view-anim">
+      <div class="flex flex-col items-center text-center space-y-2">
+        <div onclick="handleSecretOwnerTap()" class="w-24 h-24 rounded-full border-4 border-[#E31E24] bg-white shadow-md flex items-center justify-center p-3 overflow-hidden cursor-pointer select-none" title="Riya Mobiles">
+          <svg viewBox="0 0 100 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="rmProfileGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF3B30"/><stop offset="100%" stop-color="#C61111"/></linearGradient></defs>
+            <path d="M24 8 H76 A14 14 0 0 1 90 22 V42 L78 52 V24 A6 6 0 0 0 72 18 H28 A6 6 0 0 0 22 24 V82 L10 92 V22 A14 14 0 0 1 24 8 Z" fill="url(#rmProfileGrad)"/>
+            <path d="M10 98 L22 88 V96 A6 6 0 0 0 28 102 H72 A6 6 0 0 0 78 96 V76 L90 66 V98 A14 14 0 0 1 76 112 H24 A14 14 0 0 1 10 98 Z" fill="url(#rmProfileGrad)"/>
+            <rect x="38" y="12" width="24" height="3.5" rx="1.75" fill="#FFFFFF"/>
+            <circle cx="50" cy="106" r="5" fill="#FFFFFF"/>
+            <path d="M25 32 H54 C69 32 76 41 76 52 C76 62 69 69 57 70 L72 90 H56 L42 69 H33 L49 60 C56 60 61 57 61 52 C61 47 56 44 49 44 H35 L25 32 Z" fill="url(#rmProfileGrad)"/>
+            <path d="M10 94 L40 69 L51 83 L20 110 Z" fill="#B91C1C"/>
+          </svg>
+        </div>
+        <h2 class="text-lg font-black text-gray-900 uppercase">RIYA MOBILES</h2>
+        <p class="text-xs text-gray-500">Nagercoil, Kanniyakumari</p>
+      </div>
+
+      <div class="clean-card divide-y divide-gray-100 overflow-hidden">
+        <a id="profile-call-link" href="tel:+918870635578" class="flex items-center justify-between p-4 hover:bg-gray-50">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-red-50 text-[#E31E24] flex items-center justify-center"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="text-sm font-bold text-gray-900">Contact Us</div>
+              <div class="text-xs text-gray-500">+91 8870635578 • Buy, Service &amp; Exchange</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+        </a>
+
+        <button type="button" onclick="openGeneralWhatsApp()" class="w-full text-left flex items-center justify-between p-4 hover:bg-gray-50">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-brands fa-whatsapp"></i></div>
+            <div>
+              <div class="text-sm font-bold text-gray-900">WhatsApp</div>
+              <div class="text-xs text-gray-500">+91 8870635578 • Chat with store support</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+        </button>
+
+        <a href="https://www.instagram.com/riya_mobiles_nagercoil?evlk=dXQyZ2xxcndpdnF5" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 hover:bg-gray-50">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-pink-50 text-pink-600 flex items-center justify-center"><i class="fa-brands fa-instagram"></i></div>
+            <div>
+              <div class="text-sm font-bold text-gray-900">Instagram</div>
+              <div class="text-xs text-gray-500">@riya_mobiles_nagercoil</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square text-gray-300 text-xs"></i>
+        </a>
+
+        <a href="https://youtube.com/@riyamobiles7980?si=iJ97phUQO5e3lO4G" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 hover:bg-gray-50">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-red-50 text-[#E31E24] flex items-center justify-center"><i class="fa-brands fa-youtube"></i></div>
+            <div>
+              <div class="text-sm font-bold text-gray-900">YouTube</div>
+              <div class="text-xs text-gray-500">@riyamobiles7980</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square text-gray-300 text-xs"></i>
+        </a>
+      </div>
+
+      <div class="clean-card divide-y divide-gray-100 overflow-hidden">
+        <button type="button" onclick="openLegalModal('privacy-modal')" class="w-full text-left flex items-center justify-between p-4 hover:bg-gray-50">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="text-sm font-bold text-gray-900">Privacy Policy</div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+        </button>
+
+        <button type="button" onclick="openLegalModal('terms-modal')" class="w-full text-left flex items-center justify-between p-4 hover:bg-gray-50">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center"><i class="fa-solid fa-file-contract"></i></div>
+            <div class="text-sm font-bold text-gray-900">Terms &amp; Conditions</div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+        </button>
+
+        <button type="button" onclick="openLegalModal('deletion-modal')" class="w-full text-left flex items-center justify-between p-4 hover:bg-gray-50">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-red-50 text-[#E31E24] flex items-center justify-center"><i class="fa-solid fa-user-slash"></i></div>
+            <div class="text-sm font-bold text-gray-900">Account &amp; Data Deletion</div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i>
+        </button>
+      </div>
+
+      <button type="button" onclick="navigateTo('upload')" class="w-full py-3.5 px-4 rounded-2xl bg-[#E31E24] hover:bg-[#B91C1C] text-white font-black text-xs flex items-center justify-center gap-2 transition">
+        <i class="fa-solid fa-lock"></i><span>Open Owner Stock Upload Screen</span>
+      </button>
+    </section>
+
+    <!-- VIEW 6: LOCATIONS -->
+    <section id="view-stores" class="hidden px-3.5 pt-4 space-y-4 view-anim">
+      <div class="clean-card overflow-hidden">
+        <div class="w-full h-60 bg-gray-100">
+          <iframe title="Riya Mobiles Map Location" src="https://maps.google.com/maps?q=Riya%20Mobiles%20Nagercoil&t=&z=16&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0" loading="lazy"></iframe>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-black text-gray-900">Riya Mobiles</h3>
+            <p class="text-xs text-gray-500">Nagercoil, Tamil Nadu</p>
+          </div>
+          <a href="https://maps.app.goo.gl/BjfdqrqBG8qcTeUF7" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#E31E24] text-white text-xs font-black">Navigate Here</a>
+        </div>
+      </div>
+      <div id="stores-list-container" class="space-y-3"></div>
+    </section>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-gray-100 h-16 z-40 grid grid-cols-3 items-center">
+      <button type="button" id="nav-btn-home" onclick="navigateTo('home')" class="nav-tab is-active flex flex-col items-center justify-center h-full">
+        <i class="fa-solid fa-house text-lg"></i><span class="text-[10px] font-extrabold mt-0.5">Home</span>
+      </button>
+      <button type="button" id="nav-btn-profile" onclick="navigateTo('profile')" class="nav-tab flex flex-col items-center justify-center h-full">
+        <i class="fa-solid fa-user text-lg"></i><span class="text-[10px] font-bold mt-0.5">Store</span>
+      </button>
+      <button type="button" id="nav-btn-stores" onclick="navigateTo('stores')" class="nav-tab flex flex-col items-center justify-center h-full">
+        <i class="fa-solid fa-location-dot text-lg"></i><span class="text-[10px] font-bold mt-0.5">Locations</span>
+      </button>
+    </nav>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc,
+      onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAu1o43qjKZkMaWYk4tQhYmZamdfPXYjaM",
+      authDomain: "riya-mobile-13a97.firebaseapp.com",
+      projectId: "riya-mobile-13a97",
+      storageBucket: "riya-mobile-13a97.firebasestorage.app",
+      messagingSenderId: "242634546953",
+      appId: "1:242634546953:web:f9ef85caf8aa85d8cf3dd8",
+      measurementId: "G-ZZHCTLJMKB"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    try { getAnalytics(app); } catch (_) {}
+
+    const productsCollection = collection(db, "products");
+    const stockForm = document.getElementById("stock-form");
+
+    const SETTINGS_KEY = 'riya_mobiles_settings_v2';
+    const OWNER_AUTH_KEY = 'riya_mobiles_owner_unlocked_v1';
+    const OWNER_PASSCODE = 'riya8870';
+
+    const CATEGORIES = [
+      { id: 'Old Mobiles', label: 'Old Mobiles', icon: 'fa-mobile-screen-button' },
+      { id: 'New Mobiles', label: 'New Mobiles', icon: 'fa-box-open' },
+      { id: 'Tablet', label: 'Tablet', icon: 'fa-tablet-screen-button' },
+      { id: 'Smart watches', label: 'Smart watches', icon: 'fa-clock' },
+      { id: 'Headphones', label: 'Headphones', icon: 'fa-headphones' },
+      { id: 'Laptops', label: 'Laptops', icon: 'fa-laptop' },
+      { id: 'Accessories', label: 'Accessories', icon: 'fa-plug' }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      whatsapp: '918870635578',
+      callPhone: '+918870635578',
+      branch1: 'RIYA MOBILES\nMAIN ROAD, NAGERCOIL\nKANNIYAKUMARI - 629001'
+    };
+
+    let stockItems = [];
+    let storeSettings = { ...DEFAULT_SETTINGS };
+    let currentView = 'home';
+    let previousView = 'home';
+    let activeCategory = 'Old Mobiles';
+    let activeBrandChip = 'ALL';
+    let activeDetailId = null;
+    let searchQuery = '';
+    let ownerUploadedImages = [];
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    window.openLegalModal = function (id) {
+      document.getElementById(id)?.classList.remove('hidden');
+    };
+
+    window.closeLegalModal = function (id) {
+      document.getElementById(id)?.classList.add('hidden');
+    };
+
+    window.requestDataDeletionWhatsApp = function () {
+      const msg = "Hello Riya Mobiles, I would like to request account and data deletion for my Riya Mobiles app profile.";
+      window.open(`https://wa.me/${storeSettings.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    };
+
+    function isSoldOut(item) {
+      return Boolean(item?.soldOut) || Number(item?.qty ?? 1) <= 0;
+    }
+
+    window.handleSecretOwnerTap = function () {
+      secretTapCount += 1;
+      clearTimeout(secretTapTimer);
+      if (secretTapCount >= 5) { secretTapCount = 0; window.navigateTo('upload'); }
+      else { secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1500); }
+    };
+
+    function isOwnerUnlocked() {
+      try { return sessionStorage.getItem(OWNER_AUTH_KEY) === '1'; } catch (_) { return false; }
+    }
+
+    function setOwnerUnlocked(unlocked) {
+      try {
+        if (unlocked) sessionStorage.setItem(OWNER_AUTH_KEY, '1');
+        else sessionStorage.removeItem(OWNER_AUTH_KEY);
+      } catch (_) {}
+    }
+
+    window.openOwnerPasswordModal = function () {
+      const modal = document.getElementById('owner-auth-modal');
+      const input = document.getElementById('owner-passcode-input');
+      const err = document.getElementById('owner-passcode-error');
+      if (err) err.classList.add('hidden');
+      if (input) { input.value = ''; modal?.classList.remove('hidden'); setTimeout(() => input.focus(), 50); }
+    };
+
+    window.closeOwnerPasswordModal = function () {
+      document.getElementById('owner-auth-modal')?.classList.add('hidden');
+    };
+
+    window.submitOwnerPassword = function (event) {
+      event.preventDefault();
+      const input = document.getElementById('owner-passcode-input');
+      const err = document.getElementById('owner-passcode-error');
+      if ((input?.value || '').trim() === OWNER_PASSCODE) {
+        setOwnerUnlocked(true);
+        window.closeOwnerPasswordModal();
+        showToast('Owner portal unlocked');
+        window.navigateTo('upload', { bypassAuth: true });
+      } else {
+        err?.classList.remove('hidden');
+        input?.select();
+      }
+    };
+
+    window.lockOwnerPortal = function () {
+      setOwnerUnlocked(false);
+      showToast('Owner portal locked');
+      if (currentView === 'upload') window.navigateTo('profile');
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function normalizeHighlights(item) {
+      if (Array.isArray(item?.highlights)) return item.highlights.map(h => String(h || '').trim()).filter(Boolean);
+      if (typeof item?.highlights === 'string') return item.highlights.split(/\r?\n|,/).map(h => h.trim()).filter(Boolean);
+      return [];
+    }
+
+    function showToast(msg, isError = false) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = `${isError ? 'bg-red-700' : 'bg-gray-900'} text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function updateHeaderOffset() {
+      const header = document.getElementById('app-header');
+      if (header) document.documentElement.style.setProperty('--header-offset', `${header.offsetHeight}px`);
+    }
+
+    function loadSettings() {
+      try {
+        const rawCfg = localStorage.getItem(SETTINGS_KEY);
+        storeSettings = rawCfg ? { ...DEFAULT_SETTINGS, ...JSON.parse(rawCfg) } : { ...DEFAULT_SETTINGS };
+      } catch (_) { storeSettings = { ...DEFAULT_SETTINGS }; }
+      const pCall = document.getElementById('profile-call-link');
+      const dCall = document.getElementById('detail-call-btn');
+      if (pCall) pCall.href = `tel:${storeSettings.callPhone}`;
+      if (dCall) dCall.href = `tel:${storeSettings.callPhone}`;
+    }
+
+    async function fetchInitialProducts() {
+      try {
+        const q = query(productsCollection, orderBy("createdAt", "desc"));
+        const querySnapshot = await getDocs(q);
+        stockItems = querySnapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAll();
+      } catch (err) { console.error("Initial fetch error:", err); }
+    }
+
+    function subscribeToFirestoreStock() {
+      const q = query(productsCollection, orderBy("createdAt", "desc"));
+      onSnapshot(
+        q,
+        (snapshot) => {
+          stockItems = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderAll();
+        },
+        (error) => {
+          console.error("Firestore read error:", error);
+          showToast("Failed to sync live stock from Firestore", true);
+        }
+      );
+    }
+
+    if (stockForm) {
+      stockForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById("product-name");
+        const priceInput = document.getElementById("product-price");
+        const name = nameInput ? nameInput.value.trim() : "";
+        const price = priceInput ? Number(priceInput.value) : 0;
+        if (!name) { alert("Please enter a product name."); return; }
+
+        try {
+          await addDoc(productsCollection, {
+            name,
+            title: name.toUpperCase(),
+            brand: name.split(" ")[0]?.toUpperCase() || "RIYA",
+            price,
+            priceLabel: price ? `₹${price}` : "Ask Rate",
+            category: "New Mobiles",
+            qty: 1,
+            soldOut: false,
+            postedTag: "TODAY",
+            isOffer: false,
+            highlights: [],
+            images: [],
+            createdAt: serverTimestamp()
+          });
+          stockForm.reset();
+          alert("Saved to Firestore!");
+        } catch (error) {
+          console.error("Error adding document:", error);
+          alert("Failed to save to Firestore.");
+        }
+      });
+    }
+
+    window.toggleSearchBar = function () {
+      const drawer = document.getElementById('search-drawer');
+      if (!drawer) return;
+      drawer.classList.toggle('hidden');
+      if (!drawer.classList.contains('hidden')) document.getElementById('global-search-input')?.focus();
+      updateHeaderOffset();
+    };
+
+    window.handleSearchInput = function (val) {
+      searchQuery = (val || '').trim().toLowerCase();
+      renderHomeFeed();
+      if (currentView === 'category') renderCategoryView();
+    };
+
+    window.clearSearchInput = function () {
+      searchQuery = '';
+      const input = document.getElementById('global-search-input');
+      if (input) input.value = '';
+      renderHomeFeed();
+      if (currentView === 'category') renderCategoryView();
+    };
+
+    window.navigateTo = function (viewName, options = {}) {
+      if (viewName === 'upload' && !options.bypassAuth && !isOwnerUnlocked()) {
+        window.openOwnerPasswordModal();
+        return;
+      }
+      if (viewName !== 'detail') previousView = currentView;
+      currentView = viewName;
+
+      ['home', 'category', 'detail', 'upload', 'profile', 'stores'].forEach(v => {
+        document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== viewName);
+      });
+
+      ['nav-btn-home', 'nav-btn-profile', 'nav-btn-stores'].forEach(id => {
+        document.getElementById(id)?.classList.remove('is-active');
+      });
+
+      if (viewName === 'home' || viewName === 'category' || viewName === 'detail') document.getElementById('nav-btn-home')?.classList.add('is-active');
+      else if (viewName === 'profile' || viewName === 'upload') document.getElementById('nav-btn-profile')?.classList.add('is-active');
+      else if (viewName === 'stores') document.getElementById('nav-btn-stores')?.classList.add('is-active');
+
+      if (viewName === 'category' && options.category) { activeCategory = options.category; activeBrandChip = 'ALL'; renderCategoryView(); }
+      else if (viewName === 'detail' && options.id) { activeDetailId = options.id; renderDetailView(); }
+      else if (viewName === 'upload') { renderOwnerInventory(); }
+      else if (viewName === 'stores') { renderStoresView(); }
+
+      updateHeaderOffset();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.goBackFromDetail = function () {
+      window.navigateTo(previousView === 'detail' ? 'home' : previousView, { category: activeCategory });
+    };
+
+    function renderCategoryStrip() {
+      const strip = document.getElementById('home-category-strip');
+      if (!strip) return;
+      strip.innerHTML = CATEGORIES.map(cat => `
+        <button type="button" onclick="navigateTo('category', { category: '${escapeHtml(cat.id)}' })" class="flex flex-col items-center gap-1.5 shrink-0 w-[70px]">
+          <div class="w-14 h-14 rounded-2xl bg-red-50 border border-red-100 text-[#E31E24] flex items-center justify-center">
+            <i class="fa-solid ${cat.icon} text-xl"></i>
+          </div>
+          <span class="text-[11px] font-bold text-gray-800 text-center leading-tight line-clamp-1">${escapeHtml(cat.label)}</span>
+        </button>
+      `).join('');
+    }
+
+    function buildProductCard(item) {
+      const img = Array.isArray(item.images) && item.images[0] ? item.images[0] : '';
+      const displayBrand = (item.brand || item.category || 'RIYA').toUpperCase();
+      const displayTitle = (item.title || item.name || 'PRODUCT').toUpperCase();
+      const displayPrice = item.priceLabel || (item.price ? `₹${item.price}` : 'Ask Rate');
+      const highlights = normalizeHighlights(item);
+      const soldOut = isSoldOut(item);
+
+      return `
+        <article onclick="navigateTo('detail', { id: '${escapeHtml(item.id)}' })" class="clean-card overflow-hidden flex flex-col justify-between cursor-pointer active:scale-[0.99] transition ${soldOut ? 'opacity-90' : ''}">
+          <div>
+            <div class="relative">
+              ${img
+                ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(displayTitle)}" class="w-full h-36 object-cover bg-rose-50 ${soldOut ? 'grayscale opacity-75' : ''}" />`
+                : `<div class="w-full h-36 bg-rose-50/90 flex flex-col items-center justify-center px-3 text-center ${soldOut ? 'grayscale opacity-75' : ''}">
+                     <span class="text-[10px] font-black tracking-wide text-[#E31E24] uppercase">${escapeHtml(displayBrand)}</span>
+                     <span class="text-xs font-black text-gray-900 mt-1 line-clamp-2 uppercase">${escapeHtml(displayTitle)}</span>
+                   </div>`
+              }
+              ${soldOut ? `
+                <div class="absolute inset-0 bg-black/45 flex items-center justify-center">
+                  <span class="px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-black tracking-wider uppercase shadow">SOLD OUT</span>
+                </div>
+              ` : ''}
+            </div>
+            <div class="p-2.5 pb-1">
+              <h3 class="text-xs font-extrabold text-gray-900 uppercase line-clamp-1">${escapeHtml(displayTitle)}</h3>
+              <p class="text-[11px] font-medium text-gray-500 line-clamp-1">${escapeHtml(item.variant || item.category || 'Stock')}</p>
+              ${highlights.length ? `<div class="mt-1.5 flex flex-wrap gap-1">${highlights.slice(0, 2).map(h => `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-red-50 text-[#B91C1C] border border-red-100 line-clamp-1">${escapeHtml(h)}</span>`).join('')}</div>` : ''}
+            </div>
+          </div>
+          <div class="px-2.5 pb-2.5 pt-1 flex items-center justify-between gap-1">
+            <span class="text-xs font-black ${soldOut ? 'text-gray-400 line-through' : 'text-[#B91C1C]'}">${escapeHtml(displayPrice)}</span>
+            ${soldOut ? `<span class="sold-pill">SOLD OUT</span>` : `<span class="day-pill">${escapeHtml(item.postedTag || 'TODAY')}</span>`}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeFeed() {
+      const grid = document.getElementById('home-products-grid');
+      const empty = document.getElementById('home-empty-box');
+      if (!grid || !empty) return;
+
+      const filtered = stockItems.filter(item => {
+        if (!searchQuery) return true;
+        const highlightsText = normalizeHighlights(item).join(' ');
+        const soldText = isSoldOut(item) ? 'sold out' : 'in stock';
+        return `${item.brand || ''} ${item.title || ''} ${item.name || ''} ${item.variant || ''} ${item.category || ''} ${item.priceLabel || ''} ${item.price || ''} ${highlightsText} ${soldText}`.toLowerCase().includes(searchQuery);
+      });
+
+      if (!filtered.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(buildProductCard).join('');
+    }
+
+    window.renderCategoryView = function () {
+      document.getElementById('category-view-title').textContent = activeCategory;
+      const catItems = stockItems.filter(i => i.category === activeCategory);
+      const brands = ['ALL', ...Array.from(new Set(catItems.map(i => (i.brand || '').toUpperCase()).filter(Boolean)))];
+      document.getElementById('category-brand-chips').innerHTML = brands.map(b => `
+        <button type="button" onclick="window.setCategoryBrand('${escapeHtml(b)}')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold border whitespace-nowrap ${activeBrandChip === b ? 'bg-[#E31E24] text-white border-[#E31E24]' : 'bg-white text-gray-700 border-gray-200'}">${escapeHtml(b)}</button>
+      `).join('');
+      const list = catItems.filter(i => activeBrandChip === 'ALL' || (i.brand || '').toUpperCase() === activeBrandChip);
+      document.getElementById('category-products-grid').innerHTML = list.length
+        ? list.map(buildProductCard).join('')
+        : `<div class="col-span-2 clean-card p-8 text-center text-xs text-gray-500">No items in ${escapeHtml(activeCategory)}.</div>`;
+    };
+
+    window.setCategoryBrand = function (b) { activeBrandChip = b; window.renderCategoryView(); };
+
+    function renderDetailView() {
+      const item = stockItems.find(i => i.id === activeDetailId);
+      const body = document.getElementById('detail-body');
+      if (!item || !body) return;
+      const imgs = Array.isArray(item.images) ? item.images : [];
+      const displayTitle = item.title || item.name || 'PRODUCT';
+      const displayPrice = item.priceLabel || (item.price ? `₹${item.price}` : 'Ask Rate');
+      const highlights = normalizeHighlights(item);
+      const soldOut = isSoldOut(item);
+      const metaRows = [
+        item.brand ? `Brand: ${item.brand}` : '',
+        item.category ? `Category: ${item.category}` : '',
+        item.variant ? `Variant: ${item.variant}` : '',
+        `Status: ${soldOut ? 'SOLD OUT' : 'IN STOCK'}`,
+        typeof item.qty === 'number' ? `Units Available: ${soldOut ? 0 : item.qty}` : ''
+      ].filter(Boolean);
+
+      body.innerHTML = `
+        <div class="relative">
+          ${imgs.length ? `<div class="flex overflow-x-auto no-scrollbar snap-x snap-mandatory bg-gray-50">${imgs.map(src => `<img src="${escapeHtml(src)}" class="w-full h-72 object-cover shrink-0 snap-center ${soldOut ? 'grayscale opacity-75' : ''}" />`).join('')}</div>` : `<div class="w-full h-56 bg-red-50 flex items-center justify-center font-black text-gray-800">${escapeHtml(displayTitle)}</div>`}
+          ${soldOut ? `<div class="absolute inset-0 bg-black/40 flex items-center justify-center pointer-events-none"><span class="px-4 py-1.5 rounded-full bg-red-600 text-white text-sm font-black tracking-wider uppercase shadow-lg">SOLD OUT</span></div>` : ''}
+        </div>
+        <div class="px-3.5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <h2 class="text-base font-black text-gray-900 uppercase">${escapeHtml(displayTitle)}</h2>
+            ${soldOut ? `<span class="sold-pill">SOLD OUT</span>` : `<span class="day-pill">${escapeHtml(item.postedTag || 'TODAY')}</span>`}
+          </div>
+          <p class="text-xl font-black ${soldOut ? 'text-gray-400 line-through' : 'text-[#B91C1C]'}">${escapeHtml(displayPrice)}</p>
+          ${metaRows.length ? `
+            <div class="clean-card p-3.5 grid grid-cols-2 gap-2 text-xs text-gray-700 font-semibold">
+              ${metaRows.map(row => `<div class="bg-gray-50 px-2.5 py-2 rounded-xl border border-gray-100">${escapeHtml(row)}</div>`).join('')}
+            </div>
+          ` : ''}
+          ${highlights.length ? `
+            <div class="clean-card p-3.5 space-y-2">
+              <h3 class="text-xs font-black text-gray-900 uppercase tracking-wide">Box &amp; Highlights</h3>
+              <div class="flex flex-wrap gap-1.5">
+                ${highlights.map(h => `<span class="px-2.5 py-1 rounded-full bg-red-50 text-[#B91C1C] border border-red-100 text-[11px] font-extrabold uppercase">${escapeHtml(h)}</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+          <div class="clean-card p-3.5 text-xs text-gray-600 whitespace-pre-line">${escapeHtml(storeSettings.branch1)}</div>
+        </div>
+      `;
+      const waBtn = document.getElementById('detail-whatsapp-btn');
+      if (waBtn) {
+        waBtn.onclick = () => {
+          const highlightNote = highlights.length ? ` [${highlights.join(', ')}]` : '';
+          const soldNote = soldOut ? ' [SOLD OUT]' : '';
+          const msg = `Hello Riya Mobiles, enquiry for ${item.brand || ''} ${displayTitle}${highlightNote}${soldNote} (${displayPrice})`;
+          window.open(`https://wa.me/${storeSettings.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        };
+      }
+    }
+
+    window.openGeneralWhatsApp = function () {
+      window.open(`https://wa.me/${storeSettings.whatsapp}?text=${encodeURIComponent("Hello Riya Mobiles, I'd like to check today's stock.")}`, '_blank', 'noopener,noreferrer');
+    };
+
+    window.shareCurrentProduct = function () {
+      const item = stockItems.find(i => i.id === activeDetailId);
+      if (!item) return;
+      const displayTitle = item.title || item.name || 'Product';
+      const displayPrice = item.priceLabel || (item.price ? `₹${item.price}` : '');
+      const highlights = normalizeHighlights(item);
+      const highlightNote = highlights.length ? ` (${highlights.join(', ')})` : '';
+      const soldNote = isSoldOut(item) ? ' [SOLD OUT]' : '';
+      const text = `${item.brand || ''} ${displayTitle}${highlightNote}${soldNote} - ${displayPrice} at Riya Mobiles`;
+      if (navigator.share) navigator.share({ title: displayTitle, text }).catch(() => {});
+      else showToast('Share not supported on this browser', true);
+    };
+
+    function compressImageFile(file, maxSize = 600, quality = 0.65) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext('2d')?.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handleOwnerPhotosSelected = function (e) {
+      Array.from(e.target.files || []).forEach(f => {
+        compressImageFile(f).then(src => { ownerUploadedImages.push(src); window.renderOwnerPhotoThumbs(); });
+      });
+    };
+
+    window.clearOwnerPhotos = function () {
+      ownerUploadedImages = [];
+      const fInput = document.getElementById('form-photo-files');
+      const uInput = document.getElementById('form-photo-url');
+      if (fInput) fInput.value = '';
+      if (uInput) uInput.value = '';
+      window.renderOwnerPhotoThumbs();
+    };
+
+    window.removeOwnerPhoto = function (index) { ownerUploadedImages.splice(index, 1); window.renderOwnerPhotoThumbs(); };
+
+    window.renderOwnerPhotoThumbs = function () {
+      document.getElementById('form-photo-thumbs').innerHTML = ownerUploadedImages.map((src, i) => `
+        <div class="relative w-12 h-12 rounded-lg overflow-hidden border">
+          <img src="${escapeHtml(src)}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removeOwnerPhoto(${i})" class="absolute top-0 right-0 w-4 h-4 bg-red-600 text-white text-[9px]">✕</button>
+        </div>
+      `).join('');
+    };
+
+    window.handleOwnerStockSubmit = async function (e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submit-stock-btn');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Publishing...'; }
+
+      try {
+        const images = [...ownerUploadedImages];
+        const url = (document.getElementById('form-photo-url').value || '').trim();
+        if (url) images.push(url);
+
+        const title = (document.getElementById('form-title').value || '').trim().toUpperCase();
+        const priceLabel = (document.getElementById('form-price-label').value || '').trim() || 'Ask Rate';
+        const numericPrice = Number(priceLabel.replace(/[^0-9.]/g, '')) || 0;
+        const highlights = (document.getElementById('form-highlights').value || '').split(/\r?\n|,/).map(s => s.trim().toUpperCase()).filter(Boolean);
+        const qty = Math.max(0, parseInt(document.getElementById('form-qty').value || '1', 10));
+
+        await addDoc(productsCollection, {
+          name: title,
+          category: document.getElementById('form-category').value,
+          brand: (document.getElementById('form-brand').value || '').trim().toUpperCase(),
+          title,
+          variant: (document.getElementById('form-variant').value || '').trim(),
+          price: numericPrice,
+          priceLabel,
+          qty,
+          soldOut: qty <= 0,
+          postedTag: document.getElementById('form-posted-tag').value || 'TODAY',
+          isOffer: Boolean(document.getElementById('form-is-offer').checked),
+          highlights,
+          images,
+          createdAt: serverTimestamp()
+        });
+
+        e.target.reset();
+        window.clearOwnerPhotos();
+        showToast('Stock published to Firestore!');
+      } catch (err) {
+        console.error("Error adding document to Firestore:", err);
+        showToast('Failed to publish stock. Check Firestore rules.', true);
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Publish Stock'; }
+      }
+    };
+
+    function renderOwnerInventory() {
+      const countEl = document.getElementById('owner-total-count');
+      if (countEl) countEl.textContent = String(stockItems.length);
+      const list = document.getElementById('owner-inventory-list');
+      if (!list) return;
+      if (!stockItems.length) { list.innerHTML = `<p class="py-4 text-center text-xs text-gray-500">No items yet.</p>`; return; }
+
+      list.innerHTML = stockItems.map(item => {
+        const highlights = normalizeHighlights(item);
+        const soldOut = isSoldOut(item);
+        return `
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <p class="text-xs font-extrabold text-gray-900 truncate">${escapeHtml(item.title || item.name || 'PRODUCT')}</p>
+                ${soldOut ? `<span class="sold-pill">SOLD OUT</span>` : ''}
+              </div>
+              <p class="text-[11px] font-bold text-[#B91C1C]">${escapeHtml(item.priceLabel || (item.price ? `₹${item.price}` : 'Ask Rate'))} • Qty ${soldOut ? 0 : (item.qty ?? 1)}</p>
+              ${highlights.length ? `<p class="text-[10px] text-gray-500 truncate">${escapeHtml(highlights.join(' • '))}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onclick="toggleSoldOut('${escapeHtml(item.id)}')"
+                class="px-2 py-1 rounded-lg text-[10px] font-black transition ${soldOut ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}"
+              >
+                ${soldOut ? 'In Stock' : 'Sold Out'}
+              </button>
+              <button type="button" onclick="openEditStockModal('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 text-[10px] font-bold">Edit</button>
+              <button type="button" onclick="deleteStockItem('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-red-50 text-[#E31E24] text-[10px] font-bold">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleSoldOut = async function (id) {
+      const item = stockItems.find(i => i.id === id);
+      if (!item) return;
+      const nextSoldOut = !isSoldOut(item);
+      try {
+        await updateDoc(doc(db, "products", id), {
+          soldOut: nextSoldOut,
+          qty: nextSoldOut ? 0 : Math.max(1, Number(item.qty || 1)),
+          updatedAt: serverTimestamp()
+        });
+        showToast(nextSoldOut ? 'Marked as Sold Out (Home updated)' : 'Marked as In Stock (Home updated)');
+      } catch (err) {
+        console.error("Sold out toggle error:", err);
+        showToast('Failed to update Sold Out status', true);
+      }
+    };
+
+    window.deleteStockItem = async function (id) {
+      try {
+        await deleteDoc(doc(db, "products", id));
+        showToast('Item deleted from Firestore');
+      } catch (err) {
+        console.error("Delete error:", err);
+        showToast('Failed to delete item', true);
+      }
+    };
+
+    window.openEditStockModal = function (id) {
+      const item = stockItems.find(i => i.id === id);
+      if (!item) return;
+      const soldOut = isSoldOut(item);
+
+      document.getElementById('edit-item-id').value = item.id;
+      document.getElementById('edit-category').value = item.category || 'New Mobiles';
+      document.getElementById('edit-brand').value = item.brand || '';
+      document.getElementById('edit-title').value = item.title || item.name || '';
+      document.getElementById('edit-variant').value = item.variant || '';
+      document.getElementById('edit-price-label').value = item.priceLabel || (item.price ? `₹${item.price}` : '');
+      document.getElementById('edit-qty').value = soldOut ? 0 : (item.qty ?? 1);
+      document.getElementById('edit-posted-tag').value = item.postedTag || 'TODAY';
+      document.getElementById('edit-highlights').value = normalizeHighlights(item).join('\n');
+      const firstImg = Array.isArray(item.images) && typeof item.images[0] === 'string' && item.images[0].startsWith('http') ? item.images[0] : '';
+      document.getElementById('edit-photo-url').value = firstImg;
+      document.getElementById('edit-sold-out').checked = soldOut;
+      document.getElementById('edit-is-offer').checked = Boolean(item.isOffer);
+
+      document.getElementById('edit-stock-modal')?.classList.remove('hidden');
+    };
+
+    window.closeEditStockModal = function () {
+      document.getElementById('edit-stock-modal')?.classList.add('hidden');
+    };
+
+    window.handleEditStockSubmit = async function (e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-item-id').value;
+      if (!id) return;
+
+      const btn = document.getElementById('save-edit-stock-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
+
+      try {
+        const existing = stockItems.find(i => i.id === id) || {};
+        const title = (document.getElementById('edit-title').value || '').trim().toUpperCase();
+        const priceLabel = (document.getElementById('edit-price-label').value || '').trim() || 'Ask Rate';
+        const numericPrice = Number(priceLabel.replace(/[^0-9.]/g, '')) || 0;
+        const highlights = (document.getElementById('edit-highlights').value || '').split(/\r?\n|,/).map(s => s.trim().toUpperCase()).filter(Boolean);
+        const soldOut = Boolean(document.getElementById('edit-sold-out').checked);
+        const rawQty = Math.max(0, parseInt(document.getElementById('edit-qty').value || '0', 10));
+
+        const photoUrl = (document.getElementById('edit-photo-url').value || '').trim();
+        let images = Array.isArray(existing.images) ? [...existing.images] : [];
+        if (photoUrl) {
+          if (images.length && typeof images[0] === 'string' && images[0].startsWith('http')) images[0] = photoUrl;
+          else images = [photoUrl, ...images];
+        }
+
+        await updateDoc(doc(db, "products", id), {
+          name: title,
+          title,
+          category: document.getElementById('edit-category').value,
+          brand: (document.getElementById('edit-brand').value || '').trim().toUpperCase(),
+          variant: (document.getElementById('edit-variant').value || '').trim(),
+          price: numericPrice,
+          priceLabel,
+          qty: soldOut ? 0 : rawQty,
+          soldOut,
+          postedTag: document.getElementById('edit-posted-tag').value || 'TODAY',
+          isOffer: Boolean(document.getElementById('edit-is-offer').checked),
+          highlights,
+          images,
+          updatedAt: serverTimestamp()
+        });
+
+        window.closeEditStockModal();
+        showToast('Stock updated in Firestore!');
+      } catch (err) {
+        console.error("Update error:", err);
+        showToast('Failed to update stock', true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Save Changes'; }
+      }
+    };
+
+    function renderStoresView() {
+      const branchText = storeSettings.branch1 || DEFAULT_SETTINGS.branch1;
+      document.getElementById('stores-list-container').innerHTML = `
+        <div class="clean-card p-4 space-y-2">
+          <h3 class="text-xs font-black text-gray-900">Branch 1</h3>
+          <p class="text-xs text-gray-600 whitespace-pre-line">${escapeHtml(branchText)}</p>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderCategoryStrip();
+      renderHomeFeed();
+      if (currentView === 'category') window.renderCategoryView();
+      if (currentView === 'upload') renderOwnerInventory();
+      if (currentView === 'detail') renderDetailView();
+      if (currentView === 'stores') renderStoresView();
+    }
+
+    loadSettings();
+    updateHeaderOffset();
+    renderAll();
+    fetchInitialProducts();
+    subscribeToFirestoreStock();
+    setTimeout(() => document.getElementById('splash-screen')?.classList.add('fade-out'), 900);
+    window.addEventListener('resize', updateHeaderOffset);
+  </script>
+</body>
+</html>
